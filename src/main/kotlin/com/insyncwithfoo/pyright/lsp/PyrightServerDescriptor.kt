@@ -23,6 +23,8 @@ import com.intellij.platform.lsp.api.customization.LspCompletionDisabled
 import com.intellij.platform.lsp.api.customization.LspCustomization
 import com.intellij.platform.lsp.api.customization.LspDiagnosticsCustomizer
 import com.intellij.platform.lsp.api.customization.LspDiagnosticsDisabled
+import com.intellij.platform.lsp.api.customization.LspDocumentSymbolCustomizer
+import com.intellij.platform.lsp.api.customization.LspDocumentSymbolSupport
 import com.intellij.platform.lsp.api.customization.LspHoverCustomizer
 import com.intellij.platform.lsp.api.customization.LspHoverDisabled
 import java.net.URI
@@ -38,6 +40,10 @@ internal class PyrightServerDescriptor(project: Project, module: Module?, privat
     override val lspServerListener = Listener(project, module)
     
     override val lspCustomization = object : LspCustomization() {
+        override val documentSymbolCustomizer: LspDocumentSymbolCustomizer =
+            object : LspDocumentSymbolSupport() {
+                override val breadcrumbsSupport: Boolean = false
+            }
         
         override val hoverCustomizer: LspHoverCustomizer
             get() = when (configurations.hover) {
